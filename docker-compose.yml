@@ -1,8 +1,23 @@
-# Микросервисы: login (JWT), chat (чаты + сообщения), gpt (мок LLM), web — Django BFF.
+# Микросервисы: login (JWT), chat (чаты + сообщения), gpt (мок LLM), quiz (LLM → JSON), web — Django BFF.
 # Запуск: docker compose up --build
 # UI: http://localhost:8000
 
 services:
+  quiz:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: >
+      sh -c "pip install -q -r services/quiz_service/requirements.txt &&
+      cd services/quiz_service && uvicorn app.main:app --host 0.0.0.0 --port 8004"
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+    ports:
+      - "8004:8004"
+
   gpt:
     image: python:3.12-slim
     working_dir: /app
