@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4d;
+      --text: #e7edf4;
+      --muted: #8b9cb3;
+      --accent: #3d8bfd;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.35rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.25rem; font-weight: 600; }
+    .sub { margin: 0 0 1.25rem; font-size: 0.85rem; color: var(--muted); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .errorlist { list-style: none; padding: 0; margin: 0 0 0.5rem; color: var(--danger); font-size: 0.85rem; }
+    .nonfield { margin-bottom: 1rem; padding: 0.65rem; border-radius: 8px; background: rgba(248,113,113,0.12); color: var(--danger); font-size: 0.9rem; }
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.25rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover { filter: brightness(1.08); }
+    .footer { margin-top: 1.15rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Вход</h1>
+    <p class="sub">Логин и пароль от вашей учётной записи</p>
+    <form method="post" action="">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="nonfield">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div>
+        <label for="id_username">Имя пользователя</label>
+        {{ form.username.errors }}
+        {{ form.username }}
+      </div>
+      <div>
+        <label for="id_password">Пароль</label>
+        {{ form.password.errors }}
+        {{ form.password }}
+      </div>
+      <button type="submit">Войти</button>
+    </form>
+    <p class="footer">Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a></p>
+  </div>
+</body>
+</html>
